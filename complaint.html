@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="Подать жалобу на игрока Minecraft-сервера VORTEX.">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <title>Создание жалобы — VORTEX Forum</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--bg:#090711;--panel:#151120;--panel2:#100d1a;--purple:#963cff;--light:#b477ff;--text:#fff;--muted:#a19bad;--border:rgba(174,115,255,.22);--green:#57df91;--red:#ff7777}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{min-height:100vh;background:radial-gradient(ellipse at 50% -12%,rgba(126,44,220,.22),transparent 48%),var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .container{width:min(1120px,calc(100% - 34px));margin:auto}
+    header{position:relative;z-index:5;border-bottom:1px solid rgba(174,115,255,.18);background:rgba(9,7,17,.88);backdrop-filter:blur(16px)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:2px}
+    .brand-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#bd82ff,#7022d5);box-shadow:0 0 25px rgba(150,60,255,.35);font-size:23px}
+    .brand-word span{color:var(--light)}
+    .nav-links{display:flex;align-items:center;gap:25px;color:#c7bdd7;font-size:12px;font-weight:800}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--light)}
+    .nav-right{display:flex;align-items:center;gap:16px}
+    .online{font-size:12px;color:#d9d2e4;white-space:nowrap}
+    .online i{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#48dc87;box-shadow:0 0 10px #48dc87}
+    .telegram{padding:10px 15px;border:1px solid rgba(174,115,255,.35);border-radius:10px;background:rgba(150,60,255,.12);font-size:12px;font-weight:800}
+    main{padding:46px 0 82px}
+    .intro{text-align:center;margin:0 auto 30px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid var(--border);border-radius:30px;background:rgba(150,60,255,.08);color:#d8bfff;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+    .eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--light);box-shadow:0 0 9px var(--light)}
+    h1{font-size:clamp(34px,6vw,52px);line-height:1.12;margin:15px 0 10px;letter-spacing:-1.6px}
+    h1 span{color:var(--light)}
+    .intro p{max-width:680px;margin:auto;color:var(--muted);font-size:13px;line-height:1.8}
+    .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+    .side-card,.form-card{border:1px solid var(--border);border-radius:17px;background:linear-gradient(145deg,rgba(25,20,39,.97),rgba(15,12,24,.98));box-shadow:0 22px 65px rgba(0,0,0,.24)}
+    .side-card{padding:24px;position:sticky;top:20px}
+    .side-title{display:flex;align-items:center;gap:10px;color:var(--light);font-size:16px;font-weight:800;margin-bottom:18px}
+    .shield{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(150,60,255,.16);font-size:18px}
+    .guideline{display:flex;align-items:flex-start;gap:10px;margin:14px 0;color:#d1c9de;font-size:12px;line-height:1.6}
+    .check-icon{flex:none;width:21px;height:21px;display:grid;place-items:center;border-radius:7px;background:rgba(150,60,255,.2);color:var(--light);font-weight:900}
+    .side-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(174,115,255,.5),transparent);margin:20px 0}
+    .side-note{color:#c6a5ff;font-size:12px;font-weight:800;line-height:1.65}
+    .side-small{margin-top:8px;color:#8f899d;font-size:11px;line-height:1.65}
+    .form-card{padding:clamp(21px,4vw,36px)}
+    .form-heading{display:flex;align-items:center;gap:13px;margin-bottom:24px}
+    .form-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:rgba(150,60,255,.16);color:var(--light);font-size:23px}
+    .form-heading h2{font-size:19px;font-weight:800}
+    .form-heading p{margin-top:4px;color:var(--muted);font-size:11px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+    .field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;min-width:0}
+    .field.full{grid-column:1/-1}
+    label{font-size:12px;font-weight:800;color:#eee8f6}
+    .required{color:#ff8585}
+    .help{color:#8f899d;font-size:10px;line-height:1.5}
+    input,select,textarea{width:100%;border:1px solid rgba(174,115,255,.28);border-radius:10px;background:#0e0b17;color:#fff;padding:13px 14px;font-size:12px;outline:none;transition:border-color .2s,box-shadow .2s}
+    input::placeholder,textarea::placeholder{color:#777184}
+    input:focus,select:focus,textarea:focus{border-color:#b477ff;box-shadow:0 0 0 3px rgba(150,60,255,.13)}
+    select{color-scheme:dark}
+    textarea{min-height:130px;resize:vertical;line-height:1.65}
+    .consent{display:flex;align-items:flex-start;gap:10px;margin:3px 0 19px;color:#aaa3b6;font-size:10px;line-height:1.65}
+    .consent input{width:16px;height:16px;flex:none;margin-top:1px;accent-color:var(--purple)}
+    .submit{width:100%;border:0;border-radius:10px;padding:15px 18px;background:linear-gradient(110deg,#a84dff,#7624dc);color:white;font-size:12px;font-weight:900;letter-spacing:.3px;cursor:pointer;box-shadow:0 8px 28px rgba(135,45,230,.25);transition:transform .2s,box-shadow .2s,opacity .2s}
+    .submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 34px rgba(135,45,230,.4)}
+    .submit:disabled{opacity:.6;cursor:wait}
+    .status{display:none;margin:0 0 16px;padding:13px 15px;border:1px solid;border-radius:10px;font-size:11px;line-height:1.65}
+    .status.show{display:block}.status.info{color:#dfd0ff;background:rgba(150,60,255,.1);border-color:rgba(174,115,255,.3)}.status.success{color:#c9f7d5;background:rgba(44,160,80,.1);border-color:rgba(91,210,125,.35)}.status.error{color:#ffd0d0;background:rgba(210,60,60,.1);border-color:rgba(255,110,110,.35)}
+    .footnote{text-align:center;margin-top:13px;color:#777184;font-size:10px;line-height:1.6}
+    footer{padding:23px 0;border-top:1px solid rgba(255,255,255,.07);text-align:center;color:#777184;font-size:10px}
+    .honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.side-card{position:static;order:2}.form-card{order:1}.side-card{padding:19px}.guidelines{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
+    @media(max-width:620px){.container{width:calc(100% - 26px)}.nav{height:68px}.nav-links{gap:12px}.nav-links a:not(.active){display:none}.nav-right{gap:0}.online{display:none}.telegram{padding:9px 11px;font-size:10px}.brand{font-size:18px}main{padding:35px 0 55px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-heading h2{font-size:17px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="VORTEX — главная"><span class="brand-mark">V</span><span class="brand-word">VOR<span>TEX</span></span></a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="applications-vortex-fixed.html">Заявки</a>
+        <a href="forum.html" class="active">Форум</a>
+        <a href="index.html#about">О сервере</a>
+      </nav>
+      <div class="nav-right">
+        <span class="online"><i></i>Сообщество VORTEX</span>
+        <a class="telegram" href="https://t.me/Vortex_grif" target="_blank" rel="noopener">Telegram ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <span class="eyebrow"><span class="eyebrow-dot"></span>VORTEX COMMUNITY · SUPPORT</span>
+      <h1>Создание <span>жалобы</span></h1>
+      <p>Сообщи администрации о нарушении правил. Опиши ситуацию спокойно и подробно — модераторы проверят обращение и опубликуют решение.</p>
+    </section>
+
+    <div class="layout">
+      <aside class="side-card">
+        <div class="side-title"><span class="shield">✦</span>Важно знать!</div>
+        <div class="guidelines">
+          <div class="guideline"><span class="check-icon">✓</span><span>Жалобы рассматриваются модераторами по очереди.</span></div>
+          <div class="guideline"><span class="check-icon">✓</span><span>Указывай точный ник нарушителя.</span></div>
+          <div class="guideline"><span class="check-icon">✓</span><span>Прикладывай ссылки на доказательства, если они есть.</span></div>
+          <div class="guideline"><span class="check-icon">✓</span><span>Не используй форум для оскорблений и ложных обвинений.</span></div>
+        </div>
+        <div class="side-divider"></div>
+        <div class="side-note">Вместе мы делаем VORTEX лучше!</div>
+        <p class="side-small">Не публикуй личные данные, пароли или переписки, не относящиеся к жалобе. Решение принимает модерация после проверки.</p>
+      </aside>
+
+      <section class="form-card" aria-labelledby="formTitle">
+        <div class="form-heading">
+          <div class="form-icon">▤</div>
+          <div><h2 id="formTitle">Данные жалобы</h2><p>Заполни все обязательные поля, отмеченные звёздочкой.</p></div>
+        </div>
+
+        <form
+          id="complaintForm"
+          action="https://script.google.com/macros/s/AKfycbxZrsgdQv5zms8x0RVjb6kuBE3wgP3a51qudE1gw-fyrSmCHflzLwU54Q_8KjIsBqUrNQ/exec"
+          method="POST"
+          target="vortexComplaintFrame"
+          accept-charset="UTF-8"
+        >
+          <input type="hidden" name="vortexAction" value="complaint">
+          <input type="hidden" id="submittedAt" name="submittedAt" value="">
+          <div class="honeypot" aria-hidden="true"><label for="website">Не заполняй это поле</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="grid">
+            <div class="field">
+              <label for="reporter">Твой Minecraft-ник <span class="required">*</span></label>
+              <input id="reporter" name="reporterNick" type="text" maxlength="32" placeholder="Например: KAINDS" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="target">Ник нарушителя <span class="required">*</span></label>
+              <input id="target" name="targetNick" type="text" maxlength="32" placeholder="Например: Example123" autocomplete="off" required>
+            </div>
+            <div class="field full">
+              <label for="category">Категория нарушения <span class="required">*</span></label>
+              <select id="category" name="category" required>
+                <option value="" selected disabled>Выбери категорию</option>
+                <option value="Использование читов">Использование читов</option>
+                <option value="Оскорбления и токсичное поведение">Оскорбления и токсичное поведение</option>
+                <option value="Гриферство и кража">Гриферство и кража</option>
+                <option value="Обман игроков">Обман игроков</option>
+                <option value="Помеха игровому процессу">Помеха игровому процессу</option>
+                <option value="Другое нарушение">Другое нарушение</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="description">Описание ситуации <span class="required">*</span></label>
+              <textarea id="description" name="description" minlength="20" maxlength="2000" placeholder="Что произошло? Укажи примерное время, место и подробности нарушения..." required></textarea>
+              <span class="help">Минимум 20 символов. Пиши по фактам и без оскорблений.</span>
+            </div>
+            <div class="field full">
+              <label for="evidence">Ссылки на доказательства</label>
+              <textarea id="evidence" name="evidenceLinks" maxlength="1500" placeholder="Вставь ссылки на скриншоты или видео (по одной ссылке на строку)..."></textarea>
+              <span class="help">Пока принимаются ссылки на доказательства. Загрузка файлов напрямую будет подключена отдельно.</span>
+            </div>
+            <div class="field full">
+              <label for="discord">Твой Discord для связи</label>
+              <input id="discord" name="discord" type="text" maxlength="80" placeholder="Необязательно — например, player123">
+              <span class="help">Не указывай пароль, телефон или другие личные данные.</span>
+            </div>
+          </div>
+
+          <label class="consent"><input type="checkbox" id="consent" name="consent" value="Согласен" required><span>Подтверждаю, что описал ситуацию добросовестно и согласен на использование этих данных администрацией VORTEX для рассмотрения жалобы. <span class="required">*</span></span></label>
+          <div id="formStatus" class="status" role="status" aria-live="polite"></div>
+          <button class="submit" type="submit">ОТПРАВИТЬ ЖАЛОБУ ↗</button>
+          <p class="footnote">Отправка жалобы не означает автоматическое наказание игрока. Каждое обращение проверяется модерацией.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>© 2027 VORTEX. Все права защищены.</footer>
+
+  <iframe
+    name="vortexComplaintFrame"
+    id="vortexComplaintFrame"
+    title="Ответ сервера жалоб VORTEX"
+    style="display:none;width:0;height:0;border:0"
+  ></iframe>
+
+  <script>
+    (() => {
+      const form = document.getElementById('complaintForm');
+      const frame = document.getElementById('vortexComplaintFrame');
+      const statusBox = document.getElementById('formStatus');
+      const submitButton = form.querySelector('button[type="submit"]');
+      const submittedAt = document.getElementById('submittedAt');
+      let waiting = false;
+      let timer = null;
+
+      function markTime() {
+        submittedAt.value = String(Date.now());
+      }
+
+      function showStatus(message, type) {
+        statusBox.textContent = message;
+        statusBox.className = 'status show ' + type;
+        statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function finish() {
+        waiting = false;
+        submitButton.disabled = false;
+        submitButton.textContent = 'ОТПРАВИТЬ ЖАЛОБУ ↗';
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+      }
+
+      markTime();
+
+      form.addEventListener('submit', (event) => {
+        if (waiting) {
+          event.preventDefault();
+          return;
+        }
+        if (!form.reportValidity()) {
+          event.preventDefault();
+          return;
+        }
+        markTime();
+        waiting = true;
+        submitButton.disabled = true;
+        submitButton.textContent = 'ОТПРАВКА...';
+        showStatus('Отправляем жалобу и сохраняем её в базе VORTEX...', 'info');
+        timer = setTimeout(() => {
+          if (!waiting) return;
+          finish();
+          showStatus('Сервер не ответил вовремя. Не отправляй жалобу повторно сразу: сначала проверь почту или обратись к модерации.', 'error');
+        }, 60000);
+      });
+
+      window.addEventListener('message', (event) => {
+        const data = event.data;
+        if (!data || data.source !== 'VORTEX_COMPLAINT' || !waiting) return;
+        finish();
+        if (data.success === true) {
+          form.reset();
+          markTime();
+          showStatus(data.message || 'Жалоба зарегистрирована. Модерация проверит обращение.', 'success');
+        } else {
+          showStatus(data.message || 'Не удалось отправить жалобу. Проверь поля и попробуй снова.', 'error');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
