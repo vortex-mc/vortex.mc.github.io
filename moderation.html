@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="Закрытая панель модерации форума VORTEX.">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <title>Панель модерации — VORTEX</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--bg:#090711;--panel:#151120;--purple:#963cff;--light:#b477ff;--text:#fff;--muted:#a19bad;--border:rgba(174,115,255,.2);--green:#57d38a;--red:#ff7777;--yellow:#ffc66d}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;background:radial-gradient(ellipse at 50% -10%,rgba(126,44,220,.2),transparent 48%),var(--bg);color:var(--text);font-family:Manrope,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .container{width:min(1120px,calc(100% - 32px));margin:auto}
+    header{border-bottom:1px solid rgba(255,255,255,.07);background:rgba(9,7,17,.82);backdrop-filter:blur(16px)}
+    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:2px}
+    .brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#b477ff,#7022d5);box-shadow:0 0 25px rgba(150,60,255,.32);font-size:22px}
+    .brand-word span{color:var(--light)}
+    .nav-links{display:flex;align-items:center;gap:22px;color:#c7bdd7;font-size:12px;font-weight:700}
+    .nav-links a:hover{color:#fff}
+    .private-label{border:1px solid var(--border);border-radius:30px;padding:8px 12px;color:#d8c2f5;font-size:10px;font-weight:800;letter-spacing:1px}
+    main{padding:52px 0 80px}
+    .intro{text-align:center;margin:0 auto 30px;max-width:760px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--border);border-radius:30px;background:rgba(150,60,255,.08);color:#d5b9ff;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:#a45cff;box-shadow:0 0 10px #a45cff}
+    h1{font-size:clamp(32px,6vw,48px);line-height:1.15;margin:17px 0 12px;letter-spacing:-1.3px}
+    h1 span{color:var(--light)}
+    .intro p{color:var(--muted);font-size:13px;line-height:1.8}
+    .panel{border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(25,20,39,.97),rgba(15,12,24,.98));box-shadow:0 24px 80px rgba(0,0,0,.25)}
+    .login-wrap{max-width:480px;margin:0 auto;padding:clamp(24px,5vw,38px)}
+    .panel-title{display:flex;align-items:center;gap:13px;margin-bottom:24px}
+    .icon-box{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:rgba(150,60,255,.13);border:1px solid var(--border);font-size:21px;color:#d4b2ff}
+    h2{font-size:18px;font-weight:800}
+    .sub{color:var(--muted);font-size:11px;line-height:1.7;margin-top:4px}
+    .field{display:flex;flex-direction:column;gap:8px;margin-bottom:17px}
+    label{color:#eae4f2;font-size:11px;font-weight:800}
+    input,select,textarea{width:100%;border:1px solid rgba(255,255,255,.11);border-radius:10px;background:#0e0b17;color:#fff;padding:13px 14px;font-size:12px;outline:none;transition:border-color .2s,box-shadow .2s}
+    input::placeholder,textarea::placeholder{color:#777184}
+    input:focus,select:focus,textarea:focus{border-color:#a45cff;box-shadow:0 0 0 3px rgba(150,60,255,.12)}
+    select{color-scheme:dark}
+    textarea{min-height:90px;resize:vertical;line-height:1.65}
+    .btn{border:0;border-radius:10px;padding:13px 17px;background:linear-gradient(135deg,#aa5aff,#7624db);color:#fff;font-size:11px;font-weight:800;letter-spacing:.3px;cursor:pointer;box-shadow:0 8px 25px rgba(135,45,230,.22);transition:transform .2s,opacity .2s}
+    .btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 11px 30px rgba(135,45,230,.35)}
+    .btn:disabled{opacity:.55;cursor:wait}
+    .btn.secondary{background:#211a30;border:1px solid var(--border);box-shadow:none;color:#dac6f4}
+    .btn.danger{background:rgba(190,60,75,.16);border:1px solid rgba(255,110,120,.3);box-shadow:none;color:#ffaaaa}
+    .btn.small{padding:9px 12px;font-size:10px}
+    .full{width:100%}
+    .status{display:none;margin:0 0 16px;padding:12px 14px;border:1px solid;border-radius:10px;font-size:11px;line-height:1.65;white-space:pre-wrap}
+    .status.show{display:block}.status.info{color:#dfd0ff;background:rgba(150,60,255,.1);border-color:rgba(174,115,255,.3)}.status.success{color:#c9f7d5;background:rgba(44,160,80,.1);border-color:rgba(91,210,125,.35)}.status.error{color:#ffd0d0;background:rgba(210,60,60,.1);border-color:rgba(255,110,110,.35)}
+    .security-note{margin-top:17px;color:#827b90;font-size:10px;line-height:1.7;text-align:center}
+    #dashboard{display:none}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:17px;flex-wrap:wrap}
+    .toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .toolbar-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    .search{width:min(270px,100%)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+    .stat{padding:17px;border:1px solid rgba(174,115,255,.15);border-radius:13px;background:rgba(21,17,32,.8)}
+    .stat b{display:block;font-size:25px;line-height:1.2;margin-bottom:5px}
+    .stat span{color:var(--muted);font-size:10px;font-weight:700}
+    .list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+    .list-head h2{font-size:16px}
+    .list-head span{font-size:10px;color:var(--muted)}
+    .complaint-list{display:grid;gap:13px}
+    .complaint-card{border:1px solid rgba(174,115,255,.17);border-radius:15px;background:rgba(21,17,32,.88);padding:19px}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .card-id{color:#c9a8ff;font-size:10px;font-weight:800;letter-spacing:.8px}
+    .card-date{color:#827b90;font-size:10px;margin-top:5px}
+    .pill{display:inline-flex;align-items:center;border:1px solid;border-radius:30px;padding:6px 10px;font-size:9px;font-weight:800;white-space:nowrap}
+    .pill.new{color:var(--yellow);border-color:rgba(255,198,109,.3);background:rgba(255,198,109,.08)}
+    .pill.progress{color:#cfadff;border-color:rgba(174,115,255,.3);background:rgba(150,60,255,.1)}
+    .pill.done{color:var(--green);border-color:rgba(87,211,138,.3);background:rgba(87,211,138,.08)}
+    .pill.rejected{color:#ff9999;border-color:rgba(255,119,119,.3);background:rgba(255,119,119,.08)}
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:13px}
+    .info{padding:10px 11px;border-radius:9px;background:rgba(255,255,255,.035);min-width:0}
+    .info span{display:block;color:#8f899d;font-size:9px;margin-bottom:5px}
+    .info b{display:block;color:#eee8f5;font-size:11px;overflow-wrap:anywhere}
+    .detail{padding:12px 13px;border-radius:10px;background:rgba(7,6,12,.45);margin-bottom:12px}
+    .detail-label{color:#a99bbd;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin-bottom:7px}
+    .detail-text{color:#e0d9e9;font-size:11px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+    .evidence-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+    .evidence-links a{color:#c9a8ff;font-size:10px;text-decoration:underline;overflow-wrap:anywhere}
+    .moderator-controls{display:grid;grid-template-columns:minmax(170px,.7fr) minmax(230px,1.3fr) auto;gap:10px;align-items:end;margin-top:13px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+    .moderator-controls .field{margin:0}
+    .empty{padding:35px 20px;text-align:center;border:1px dashed rgba(174,115,255,.25);border-radius:14px;color:var(--muted);font-size:12px;line-height:1.8}
+    .empty strong{display:block;color:#e8dff2;font-size:14px;margin-bottom:5px}
+    .footer-note{text-align:center;margin-top:25px;color:#777184;font-size:10px}
+    .hidden-frame{display:none;width:0;height:0;border:0}
+    @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.moderator-controls{grid-template-columns:1fr 1fr}.moderator-controls .reply-field{grid-column:1/-1}.moderator-controls .save-wrap{grid-column:1/-1}.moderator-controls .save-wrap .btn{width:100%}}
+    @media(max-width:600px){.container{width:calc(100% - 24px)}.nav{height:66px}.nav-links{gap:12px;font-size:10px}.nav-links a:nth-child(2){display:none}.private-label{font-size:8px;padding:7px 9px}.intro{margin-bottom:23px}main{padding:38px 0 60px}.stats{gap:8px}.stat{padding:13px}.stat b{font-size:21px}.toolbar{align-items:stretch}.toolbar-left,.toolbar-right{width:100%}.search{width:100%}.toolbar-right .btn{flex:1}.info-grid{grid-template-columns:1fr 1fr}.complaint-card{padding:14px}.moderator-controls{grid-template-columns:1fr}.moderator-controls .reply-field,.moderator-controls .save-wrap{grid-column:auto}.card-top{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="VORTEX — главная"><span class="brand-mark">V</span><span class="brand-word">VOR<span>TEX</span></span></a>
+      <nav class="nav-links" aria-label="Навигация"><a href="index.html">Главная</a><a href="complaint.html">Форум</a></nav>
+      <span class="private-label">ЗАКРЫТЫЙ РАЗДЕЛ</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <span class="eyebrow"><i class="dot"></i>VORTEX COMMUNITY · STAFF ONLY</span>
+      <h1>Панель <span>модерации</span></h1>
+      <p>Закрытый раздел команды VORTEX для проверки жалоб и публикации решений.</p>
+    </section>
+
+    <section id="loginPanel" class="panel login-wrap">
+      <div class="panel-title"><div class="icon-box">♜</div><div><h2>Вход для модераторов</h2><p class="sub">Введи закрытый код доступа команды. Не используй пароль от Google.</p></div></div>
+      <div id="loginStatus" class="status" role="status" aria-live="polite"></div>
+      <form id="loginForm">
+        <div class="field"><label for="moderatorPassword">Код доступа</label><input id="moderatorPassword" type="password" autocomplete="current-password" minlength="16" placeholder="Введи код доступа модерации" required></div>
+        <button id="loginButton" class="btn full" type="submit">ВОЙТИ В ПАНЕЛЬ ↗</button>
+      </form>
+      <p class="security-note">Доступ проверяется сервером. Список жалоб не загружается до успешного входа.</p>
+    </section>
+
+    <section id="dashboard">
+      <div class="toolbar">
+        <div class="toolbar-left"><input class="search" id="searchInput" type="search" placeholder="Поиск по ID, нику или описанию..."><select id="statusFilter" aria-label="Фильтр по статусу"><option value="Все">Все статусы</option><option>Новая</option><option>На проверке</option><option>Нужны доказательства</option><option>Одобрена</option><option>Отклонена</option></select></div>
+        <div class="toolbar-right"><button id="refreshButton" class="btn secondary" type="button">↻ Обновить</button><button id="logoutButton" class="btn danger" type="button">Выйти</button></div>
+      </div>
+      <div id="dashboardStatus" class="status" role="status" aria-live="polite"></div>
+      <div class="stats">
+        <div class="stat"><b id="countAll">0</b><span>ВСЕГО ЖАЛОБ</span></div>
+        <div class="stat"><b id="countNew">0</b><span>НОВЫЕ</span></div>
+        <div class="stat"><b id="countProgress">0</b><span>НА ПРОВЕРКЕ</span></div>
+        <div class="stat"><b id="countClosed">0</b><span>ЗАВЕРШЁННЫЕ</span></div>
+      </div>
+      <div class="list-head"><h2>Обращения игроков</h2><span id="listMeta">Последние 250 жалоб</span></div>
+      <div id="complaintList" class="complaint-list"><div class="empty">Загружаем жалобы...</div></div>
+    </section>
+    <p class="footer-note">© 2027 VORTEX · Панель доступна только уполномоченным модераторам.</p>
+  </main>
+
+  <iframe class="hidden-frame" name="vortexModerationFrame" id="vortexModerationFrame" title="Ответ сервера VORTEX"></iframe>
+
+  <script>
+    (() => {
+      'use strict';
+      const API_URL = 'https://script.google.com/macros/s/AKfycbxZrsgdQv5zms8x0RVjb6kuBE3wgP3a51qudE1gw-fyrSmCHflzLwU54Q_8KjIsBqUrNQ/exec';
+      const loginPanel = document.getElementById('loginPanel');
+      const dashboard = document.getElementById('dashboard');
+      const loginForm = document.getElementById('loginForm');
+      const loginButton = document.getElementById('loginButton');
+      const loginStatus = document.getElementById('loginStatus');
+      const dashboardStatus = document.getElementById('dashboardStatus');
+      const complaintList = document.getElementById('complaintList');
+      const frame = document.getElementById('vortexModerationFrame');
+      let sessionToken = '';
+      let complaints = [];
+      let pending = null;
+
+      function showStatus(target, message, type) {
+        target.textContent = message;
+        target.className = 'status show ' + type;
+      }
+      function hideStatus(target) { target.textContent = ''; target.className = 'status'; }
+      function newRequestId() { return 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10); }
+
+      function sendRequest(params) {
+        return new Promise((resolve, reject) => {
+          if (pending) { reject(new Error('Предыдущий запрос ещё выполняется.')); return; }
+          const requestId = newRequestId();
+          params.requestId = requestId;
+          const form = document.createElement('form');
+          form.method = 'POST';
+          form.action = API_URL;
+          form.target = 'vortexModerationFrame';
+          form.acceptCharset = 'UTF-8';
+          form.style.display = 'none';
+          Object.keys(params).forEach((key) => {
+            const input = document.createElement('input');
+            input.type = 'hidden'; input.name = key; input.value = String(params[key] == null ? '' : params[key]);
+            form.appendChild(input);
+          });
+          const timeout = setTimeout(() => {
+            if (!pending || pending.id !== requestId) return;
+            pending = null; form.remove(); reject(new Error('Сервер не ответил вовремя. Обнови страницу и попробуй снова.'));
+          }, 45000);
+          pending = { id: requestId, resolve, reject, timeout, form };
+          document.body.appendChild(form);
+          form.submit();
+          setTimeout(() => form.remove(), 1500);
+        });
+      }
+
+      window.addEventListener('message', (event) => {
+        const data = event.data;
+        if (!data || data.source !== 'VORTEX_MODERATION' || !pending || data.requestId !== pending.id) return;
+        const current = pending; pending = null; clearTimeout(current.timeout); current.form.remove(); current.resolve(data);
+      });
+
+      loginForm.addEventListener('submit', async (event) => {
+        event.preventDefault(); hideStatus(loginStatus);
+        const password = document.getElementById('moderatorPassword').value;
+        loginButton.disabled = true; loginButton.textContent = 'ПРОВЕРКА ДОСТУПА...';
+        try {
+          const result = await sendRequest({ vortexAction: 'moderationLogin', moderatorPassword: password });
+          if (!result.success || !result.data || !result.data.sessionToken) throw new Error(result.message || 'Не удалось войти.');
+          sessionToken = result.data.sessionToken;
+          document.getElementById('moderatorPassword').value = '';
+          loginPanel.style.display = 'none'; dashboard.style.display = 'block';
+          await loadComplaints();
+        } catch (error) {
+          showStatus(loginStatus, error.message, 'error');
+        } finally {
+          loginButton.disabled = false; loginButton.textContent = 'ВОЙТИ В ПАНЕЛЬ ↗';
+        }
+      });
+
+      async function loadComplaints() {
+        showStatus(dashboardStatus, 'Загружаем обращения из базы VORTEX...', 'info');
+        try {
+          const result = await sendRequest({ vortexAction: 'moderationList', sessionToken });
+          if (!result.success) {
+            if ((result.message || '').toLowerCase().includes('сессия')) logout();
+            throw new Error(result.message || 'Не удалось загрузить жалобы.');
+          }
+          complaints = result.data && Array.isArray(result.data.complaints) ? result.data.complaints : [];
+          hideStatus(dashboardStatus);
+          renderComplaints();
+        } catch (error) { showStatus(dashboardStatus, error.message, 'error'); }
+      }
+
+      function create(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function statusClass(status) {
+        if (status === 'Одобрена') return 'done';
+        if (status === 'Отклонена') return 'rejected';
+        if (status === 'На проверке' || status === 'Нужны доказательства') return 'progress';
+        return 'new';
+      }
+
+      function addInfo(parent, label, value) {
+        const box = create('div', 'info');
+        box.appendChild(create('span', '', label));
+        box.appendChild(create('b', '', value || 'Не указано'));
+        parent.appendChild(box);
+      }
+
+      function addEvidence(parent, value) {
+        const section = create('div', 'detail');
+        section.appendChild(create('div', 'detail-label', 'Доказательства'));
+        const text = create('div', 'detail-text', value || 'Не приложены');
+        section.appendChild(text);
+        if (value) {
+          const links = create('div', 'evidence-links');
+          String(value).split(/\s+/).filter(Boolean).forEach((item) => {
+            try {
+              const url = new URL(item);
+              if (url.protocol === 'https:' || url.protocol === 'http:') {
+                const a = create('a', '', item); a.href = url.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                links.appendChild(a);
+              }
+            } catch (_) { /* Некорректная ссылка остаётся обычным текстом. */ }
+          });
+          if (links.childNodes.length) section.appendChild(links);
+        }
+        parent.appendChild(section);
+      }
+
+      function renderComplaints() {
+        const query = document.getElementById('searchInput').value.trim().toLowerCase();
+        const filter = document.getElementById('statusFilter').value;
+        const filtered = complaints.filter((item) => {
+          const matchesStatus = filter === 'Все' || item.status === filter;
+          const haystack = [item.id,item.reporter,item.discord,item.target,item.category,item.description].join(' ').toLowerCase();
+          return matchesStatus && (!query || haystack.includes(query));
+        });
+        document.getElementById('countAll').textContent = complaints.length;
+        document.getElementById('countNew').textContent = complaints.filter(x => x.status === 'Новая').length;
+        document.getElementById('countProgress').textContent = complaints.filter(x => x.status === 'На проверке' || x.status === 'Нужны доказательства').length;
+        document.getElementById('countClosed').textContent = complaints.filter(x => x.status === 'Одобрена' || x.status === 'Отклонена').length;
+        document.getElementById('listMeta').textContent = 'Показано: ' + filtered.length + ' из ' + complaints.length;
+        complaintList.replaceChildren();
+        if (!filtered.length) {
+          const empty = create('div','empty'); empty.appendChild(create('strong','',complaints.length ? 'Ничего не найдено' : 'Пока жалоб нет'));
+          empty.appendChild(create('span','',complaints.length ? 'Измени фильтр или поисковый запрос.' : 'Новые обращения появятся здесь после отправки игроками.'));
+          complaintList.appendChild(empty); return;
+        }
+        filtered.forEach((item) => complaintList.appendChild(buildComplaintCard(item)));
+      }
+
+      function buildComplaintCard(item) {
+        const card = create('article','complaint-card');
+        const top = create('div','card-top');
+        const meta = create('div'); meta.appendChild(create('div','card-id',item.id)); meta.appendChild(create('div','card-date',item.date || 'Дата не указана'));
+        top.appendChild(meta); top.appendChild(create('span','pill ' + statusClass(item.status),item.status)); card.appendChild(top);
+        const info = create('div','info-grid');
+        addInfo(info,'Заявитель',item.reporter); addInfo(info,'Нарушитель',item.target); addInfo(info,'Категория',item.category);
+        card.appendChild(info);
+        if (item.discord) { const extra = create('div','detail'); extra.appendChild(create('div','detail-label','Discord заявителя')); extra.appendChild(create('div','detail-text',item.discord)); card.appendChild(extra); }
+        const desc = create('div','detail'); desc.appendChild(create('div','detail-label','Описание ситуации')); desc.appendChild(create('div','detail-text',item.description)); card.appendChild(desc);
+        addEvidence(card,item.evidence);
+
+        const controls = create('div','moderator-controls');
+        const statusField = create('div','field'); statusField.appendChild(create('label','','Статус обращения'));
+        const select = create('select');
+        ['На проверке','Нужны доказательства','Одобрена','Отклонена'].forEach((value) => {
+          const option = create('option','',value); option.value = value; if (item.status === value) option.selected = true; select.appendChild(option);
+        });
+        if (item.status === 'Новая') { const option = create('option','','Новая'); option.value = 'Новая'; option.selected = true; select.insertBefore(option,select.firstChild); }
+        statusField.appendChild(select); controls.appendChild(statusField);
+
+        const replyField = create('div','field reply-field'); replyField.appendChild(create('label','','Ответ модератора'));
+        const reply = create('textarea'); reply.maxLength = 1500; reply.placeholder = 'Напиши решение или что нужно уточнить...'; reply.value = item.moderatorReply || ''; replyField.appendChild(reply); controls.appendChild(replyField);
+        const saveWrap = create('div','save-wrap'); const save = create('button','btn small','СОХРАНИТЬ РЕШЕНИЕ'); save.type = 'button';
+        save.addEventListener('click', async () => {
+          save.disabled = true; save.textContent = 'СОХРАНЕНИЕ...';
+          try {
+            const result = await sendRequest({ vortexAction:'moderationUpdate', sessionToken, complaintId:item.id, status:select.value, moderatorReply:reply.value });
+            if (!result.success) {
+              if ((result.message || '').toLowerCase().includes('сессия')) logout();
+              throw new Error(result.message || 'Не удалось сохранить решение.');
+            }
+            showStatus(dashboardStatus,result.message,'success');
+            await loadComplaints();
+          } catch (error) { showStatus(dashboardStatus,error.message,'error'); }
+          finally { save.disabled = false; save.textContent = 'СОХРАНИТЬ РЕШЕНИЕ'; }
+        });
+        saveWrap.appendChild(save); controls.appendChild(saveWrap); card.appendChild(controls);
+        return card;
+      }
+
+      function logout() {
+        sessionToken = ''; complaints = []; dashboard.style.display = 'none'; loginPanel.style.display = 'block';
+        hideStatus(dashboardStatus); document.getElementById('moderatorPassword').value = '';
+      }
+
+      document.getElementById('refreshButton').addEventListener('click',loadComplaints);
+      document.getElementById('logoutButton').addEventListener('click',logout);
+      document.getElementById('searchInput').addEventListener('input',renderComplaints);
+      document.getElementById('statusFilter').addEventListener('change',renderComplaints);
+    })();
+  </script>
+</body>
+</html>
