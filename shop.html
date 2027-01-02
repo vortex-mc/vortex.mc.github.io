@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d19">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <meta name="description" content="Официальный магазин Minecraft-сервера VORTEX: привилегии и наборы.">
+  <title>Магазин VORTEX</title>
+  <style>
+    :root {
+      --purple: #8d36ff;
+      --purple-dark: #5b19c9;
+      --ink: #171522;
+      --muted: #777383;
+      --line: #e7e4ee;
+      --page: #f5f5f8;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--page); color: var(--ink);
+      font-family: Inter, Manrope, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .topbar {
+      background: #100d19; color: #fff; border-bottom: 1px solid rgba(151,75,255,.55);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: auto; min-height: 76px; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:1.6px; font-size:25px; }
+    .brand-mark {
+      width:39px;height:39px;border-radius:12px;display:grid;place-items:center;
+      color:#fff;background:linear-gradient(145deg,#b45cff,#5d19c7);
+      box-shadow:0 0 22px rgba(139,53,255,.45);font-size:23px;font-weight:900;
+    }
+    nav { display:flex; align-items:center; gap:22px; color:#d5cde4; font-size:14px; }
+    nav a:hover, nav a.active { color:#c99aff; }
+    .cart-button {
+      border:1px solid #7836d7;color:#fff;background:#281343;border-radius:11px;
+      padding:11px 15px;cursor:pointer;font-weight:800;white-space:nowrap;
+    }
+    .cart-button:hover { background:#3a1c60; }
+    .cart-count {
+      display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;
+      background:#a64dff;border-radius:20px;margin-left:6px;font-size:12px;
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 34px 22px 70px; }
+    .intro { text-align:center; margin: 5px auto 28px; }
+    .eyebrow {
+      color:var(--purple-dark);font-weight:900;letter-spacing:2.5px;font-size:11px;
+      text-transform:uppercase;
+    }
+    h1 { font-size: clamp(32px,5vw,46px); margin:9px 0 8px; letter-spacing:-1.6px; }
+    h1 span { color:var(--purple); }
+    .sub { margin:0 auto;max-width:620px;color:var(--muted);font-size:15px;line-height:1.6; }
+    .toolbar {
+      display:flex;justify-content:space-between;align-items:center;gap:14px;
+      margin:30px 0 21px;flex-wrap:wrap;
+    }
+    .filters { display:flex;gap:8px;flex-wrap:wrap; }
+    .filter {
+      background:#fff;border:1px solid var(--line);border-radius:999px;
+      padding:9px 16px;color:#625d6e;cursor:pointer;font-size:13px;font-weight:750;
+    }
+    .filter.active { background:#20102f;color:#fff;border-color:#20102f; }
+    .search {
+      width:min(240px,100%);border:1px solid var(--line);border-radius:10px;
+      padding:10px 13px;background:#fff;outline:none;
+    }
+    .search:focus { border-color:#9c61e9;box-shadow:0 0 0 3px rgba(145,67,255,.11); }
+    .currency-select {
+      min-width:150px;border:1px solid var(--line);border-radius:10px;
+      padding:10px 12px;background:#fff;color:#332b40;font-weight:800;outline:none;
+    }
+    .currency-select:focus { border-color:#9c61e9;box-shadow:0 0 0 3px rgba(145,67,255,.11); }
+    .rate-note { margin:-7px 0 20px;text-align:right;color:#81798d;font-size:11px;line-height:1.45; }
+    .grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px; }
+    .product {
+      border-radius:8px;overflow:hidden;background:#fff;position:relative;
+      box-shadow:0 3px 14px rgba(28,20,45,.08);transition:transform .18s ease, box-shadow .18s ease;
+      cursor:pointer;border:1px solid rgba(24,16,40,.04);
+    }
+    .product:hover { transform:translateY(-4px);box-shadow:0 12px 26px rgba(37,19,62,.17); }
+    .product img { display:block;width:100%;aspect-ratio:1/1;object-fit:cover; }
+    .product .hover {
+      position:absolute;inset:auto 0 0;padding:27px 14px 13px;
+      background:linear-gradient(transparent,rgba(14,8,24,.87));
+      color:#fff;display:flex;justify-content:space-between;align-items:end;
+      opacity:0;transition:opacity .18s ease;
+    }
+    .product:hover .hover, .product:focus-within .hover { opacity:1; }
+    .hover strong { font-size:13px; }
+    .hover span { font-size:12px;color:#e5d7ff; }
+    .empty { grid-column:1/-1;text-align:center;padding:50px 15px;color:var(--muted); }
+    .notice {
+      margin:28px 0 0;padding:14px 16px;border:1px solid #e4d8f5;border-radius:12px;
+      background:#faf7ff;color:#625470;font-size:13px;line-height:1.55;
+    }
+    .payment-section {
+      margin:34px 0 0;padding:26px;background:#fff;border:1px solid #e8e1f1;
+      border-radius:18px;box-shadow:0 6px 24px rgba(28,20,45,.06);scroll-margin-top:96px;
+    }
+    .payment-section h2 { margin:8px 0 9px;text-align:center;font-size:clamp(23px,3vw,30px); }
+    .payment-section .payment-copy {
+      max-width:680px;margin:0 auto;text-align:center;color:var(--muted);font-size:14px;line-height:1.6;
+    }
+    .payment-kicker { text-align:center;color:var(--purple-dark);font-size:11px;font-weight:900;letter-spacing:2px; }
+    .trademc-shell {
+      max-width:650px;min-height:110px;margin:22px auto 0;padding:20px;
+      border:1px solid #e8e1f1;border-radius:14px;background:#faf8fd;
+    }
+    #trademc-buyform { width:100%;min-height:55px; }
+    .payment-footnote {
+      max-width:720px;margin:16px auto 0;color:#786f83;font-size:12px;line-height:1.6;text-align:center;
+    }
+    footer {
+      background:#100d19;color:#bdb4ca;padding:23px 20px;text-align:center;font-size:12px;
+    }
+    footer a { color:#c28aff; }
+    .modal-backdrop {
+      display:none;position:fixed;inset:0;background:rgba(10,6,18,.66);z-index:50;
+      align-items:center;justify-content:center;padding:18px;
+    }
+    .modal-backdrop.show { display:flex; }
+    .modal {
+      width:min(460px,100%);background:#fff;border-radius:18px;overflow:hidden;
+      box-shadow:0 25px 90px rgba(0,0,0,.35);position:relative;
+    }
+    .modal img { width:100%;display:block;aspect-ratio:16/9;object-fit:cover;object-position:center 36%; }
+    .modal-body { padding:20px; }
+    .modal h2 { margin:0 0 6px;font-size:23px; }
+    .price { font-size:22px;font-weight:900;color:#6b22c7;margin:10px 0; }
+    .description { color:#686373;line-height:1.55;font-size:14px; }
+    .modal-actions { display:flex;gap:9px;margin-top:18px; }
+    .primary,.secondary {
+      flex:1;border:0;border-radius:10px;padding:12px 14px;font-weight:850;cursor:pointer;
+    }
+    .primary { background:linear-gradient(100deg,#a33dff,#6722d0);color:#fff; }
+    .primary:disabled { background:#c9c4d2;cursor:not-allowed; }
+    .secondary { background:#f0edf4;color:#4b4555; }
+    .close {
+      position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;
+      background:rgba(15,9,24,.72);color:#fff;font-size:20px;cursor:pointer;
+    }
+    .cart-list { display:grid;gap:10px;margin-top:15px; }
+    .cart-row { display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px; }
+    .remove { border:0;background:none;color:#9a52d8;cursor:pointer;font-weight:800; }
+    .total { display:flex;justify-content:space-between;font-weight:900;margin-top:16px; }
+    .toast {
+      position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);
+      background:#21132f;color:#fff;border:1px solid #8e45d5;border-radius:12px;
+      padding:13px 18px;box-shadow:0 12px 35px rgba(0,0,0,.23);opacity:0;pointer-events:none;
+      transition:.2s;z-index:80;max-width:calc(100% - 28px);font-size:13px;text-align:center;
+    }
+    .toast.show { opacity:1;transform:translate(-50%,0); }
+    @media (max-width:760px) {
+      nav { display:none; }
+      .container { padding:27px 14px 50px; }
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+      .topbar-inner { padding:10px 14px; }
+      .brand { font-size:21px; }
+      .payment-section { padding:20px 14px; }
+      .trademc-shell { padding:12px; }
+    }
+    @media (max-width:420px) {
+      .grid { gap:9px; }
+      .cart-button { padding:9px 10px;font-size:12px; }
+      .brand-mark { width:34px;height:34px; }
+      .toolbar { align-items:stretch; }
+      .search { width:100%; }
+      .currency-select { width:100%; }
+      .rate-note { text-align:left; }
+    }
+    @media (hover:none) {
+      .product .hover { opacity:1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="VORTEX — главная">
+        <span class="brand-mark">V</span><span>VORTEX <span style="color:#b77aff">STORE</span></span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="./">Главная</a>
+        <a href="applications-vortex-fixed.html">Заявки</a>
+        <a href="complaint.html">Форум</a>
+        <a class="active" href="shop.html">Магазин</a>
+      </nav>
+      <button class="cart-button" id="openCart">Корзина <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="eyebrow">Официальный магазин сервера</div>
+      <h1>МАГАЗИН <span>VORTEX</span></h1>
+      <p class="sub">Выбирай привилегии и знакомься с наборами сервера. Все цены и состав товаров будут подтверждены перед запуском оплаты.</p>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Фильтр товаров">
+        <button class="filter active" data-filter="all">Все товары</button>
+        <button class="filter" data-filter="rank">Привилегии</button>
+        <button class="filter" data-filter="case">Кейсы и наборы</button>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Поиск товара..." aria-label="Поиск товара">
+      <select class="currency-select" id="currencySelect" aria-label="Валюта магазина">
+        <option value="RUB">🇷🇺 RUB · Российский рубль</option>
+        <option value="BYN">🇧🇾 BYN · Белорусский рубль</option>
+        <option value="EUR">🇪🇺 EUR · Евро</option>
+      </select>
+    </div>
+    <div class="rate-note">BYN и EUR рассчитаны по официальному курсу НБРБ на 02.01.2027 и зафиксированы.</div>
+
+    <section class="grid" id="productGrid" aria-label="Товары магазина"></section>
+
+    <section class="payment-section" id="paymentSection" aria-labelledby="paymentTitle">
+      <div class="payment-kicker">ОФОРМЛЕНИЕ ЗАКАЗА</div>
+      <h2 id="paymentTitle">Покупка через <span style="color:#8d36ff">TradeMC</span></h2>
+      <p class="payment-copy">
+        Выбери товар в платёжной форме, введи свой Minecraft-ник и проверь сумму перед подтверждением.
+        Итоговую стоимость и доступные способы оплаты показывает TradeMC.
+      </p>
+      <div class="trademc-shell">
+        <script src="https://api.trademc.org/trademcapi.js"></script>
+        <div id="trademc-buyform"></div>
+        <script>
+          TrademcAPI.GetBuyForm({
+            "Shop": "246313",
+            "Title": "VORTEX STORE",
+            "Nickname": "Введите Minecraft ник",
+            "Item": "Выберите привилегию или товар",
+            "Coupon": "Введите купон, если есть",
+            "Button": "Перейти к оплате",
+            "Success_URL": "https://vortex-mc.github.io/vortex.mc.github.io/payment-success.html",
+            "Pending_URL": "https://vortex-mc.github.io/vortex.mc.github.io/payment-pending.html",
+            "Fail_URL": "https://vortex-mc.github.io/vortex.mc.github.io/payment-failed.html",
+            "PastPlaceID": "trademc-buyform"
+          });
+        </script>
+      </div>
+      <p class="payment-footnote">
+        Важно: список в корзине VORTEX не передаётся автоматически в TradeMC. Выбранные здесь товары
+        нужно выбрать в платёжной форме повторно. Возврат на страницу после оплаты сам по себе не является
+        подтверждением платежа или основанием для выдачи привилегии.
+      </p>
+    </section>
+
+    <div class="notice">
+      <strong>Важно:</strong> форма TradeMC встроена в магазин, но её работа зависит от правильного ID магазина
+      и настроенных товаров в аккаунте TradeMC. Сверяй название и сумму непосредственно в платёжной форме.
+      Цены BYN и EUR в каталоге являются справочными фиксированными значениями. Кейсы остаются недоступны,
+      пока вместо случайных платных наград не будет утверждён точный фиксированный состав.
+      Автоматическая выдача на сервер включается отдельно — только после серверной проверки подтверждённого платежа.
+    </div>
+  </main>
+
+  <footer>
+    © VORTEX · Minecraft сервер · <a href="./">На главную</a> · <a href="https://t.me/Vortex_grif" target="_blank" rel="noopener">Telegram</a> · <a href="https://discord.gg/bvXWYPxxt3" target="_blank" rel="noopener">Discord</a>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="close" id="closeModal" aria-label="Закрыть">×</button>
+      <img id="modalImage" alt="">
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+        <div class="price" id="modalPrice"></div>
+        <p class="description" id="modalDescription"></p>
+        <div class="modal-actions">
+          <button class="secondary" id="modalCloseSecondary">Назад</button>
+          <button class="primary" id="modalAdd">Добавить в корзину</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cartBackdrop" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal">
+      <button class="close" id="closeCart" aria-label="Закрыть">×</button>
+      <div class="modal-body">
+        <h2 id="cartTitle">Корзина VORTEX</h2>
+        <p class="description">Твой список выбранных привилегий. Он не отправляется в TradeMC автоматически: товар для оплаты нужно выбрать в форме ниже.</p>
+        <div class="cart-list" id="cartList"></div>
+        <div class="total"><span>Итого</span><span id="cartTotal">0 ₽</span></div>
+        <div class="modal-actions">
+          <button class="secondary" id="cartBack">Продолжить выбор</button>
+          <button class="primary" id="checkout">Перейти к оплате</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PRODUCTS = [{"id":"cosmos","name":"COSMOS","prices":{"RUB":999,"BYN":36.5,"EUR":11.36},"category":"rank","image":"cosmos","description":"Высшая привилегия VORTEX. Подробное описание возможностей будет добавлено перед запуском продаж."},{"id":"nova","name":"NOVA","prices":{"RUB":699,"BYN":25.54,"EUR":7.95},"category":"rank","image":"nova","description":"Привилегия NOVA. Точный список возможностей и условий выдачи будет опубликован перед запуском."},{"id":"prime","name":"PRIME","prices":{"RUB":499,"BYN":18.23,"EUR":5.68},"category":"rank","image":"prime","description":"Привилегия PRIME. Подробное описание возможностей будет добавлено перед запуском продаж."},{"id":"legend","name":"LEGEND","prices":{"RUB":349,"BYN":12.75,"EUR":3.97},"category":"rank","image":"legend","description":"Привилегия LEGEND. Точный список возможностей и условий выдачи будет опубликован перед запуском."},{"id":"comet","name":"COMET","prices":{"RUB":249,"BYN":9.1,"EUR":2.83},"category":"rank","image":"comet","description":"Привилегия COMET. Подробное описание возможностей будет добавлено перед запуском продаж."},{"id":"ultra","name":"ULTRA","prices":{"RUB":149,"BYN":5.44,"EUR":1.69},"category":"rank","image":"ultra","description":"Привилегия ULTRA. Точный список возможностей и условий выдачи будет опубликован перед запуском."},{"id":"matrix","name":"MATRIX","prices":{"RUB":99,"BYN":3.62,"EUR":1.13},"category":"rank","image":"matrix","description":"Привилегия MATRIX. Подробное описание возможностей будет добавлено перед запуском продаж."},{"id":"orbit","name":"ORBIT","prices":{"RUB":49,"BYN":1.79,"EUR":0.56},"category":"rank","image":"orbit","description":"Привилегия ORBIT. Точный список возможностей и условий выдачи будет опубликован перед запуском."},{"id":"donate-case","name":"Донатный кейс","prices":null,"category":"case","image":"donate_case","description":"Товар временно недоступен. Платные случайные награды не продаются; сначала должен быть утверждён фиксированный состав с гарантированными наградами."},{"id":"currency-case","name":"Кейс с донатной валютой","prices":null,"category":"case","image":"currency_case","description":"Товар временно недоступен. Платные случайные награды не продаются; сначала должен быть утверждён фиксированный состав с гарантированным количеством валюты."},{"id":"money-case","name":"Кейс с игровой валютой","prices":null,"category":"case","image":"money_case","description":"Товар временно недоступен. Сначала должна быть указана фиксированная сумма игровой валюты."}];
+    const IMAGES = {"cosmos":"assets/cosmos.webp","nova":"assets/nova.webp","prime":"assets/prime.webp","legend":"assets/legend.webp","comet":"assets/comet.webp","ultra":"assets/ultra.webp","matrix":"assets/matrix.webp","orbit":"assets/orbit.webp","donate_case":"assets/donate_case.webp","currency_case":"assets/currency_case.webp","money_case":"assets/money_case.webp"};
+    const cart = new Map();
+    let activeFilter = "all";
+    let activeCurrency = "RUB";
+    let selectedProduct = null;
+    const CURRENCY_INFO = {
+      RUB: { symbol: "₽", locale: "ru-RU", digits: 0 },
+      BYN: { symbol: "BYN", locale: "ru-RU", digits: 2 },
+      EUR: { symbol: "€", locale: "de-DE", digits: 2 }
+    };
+    function getProductPrice(product) {
+      return product && product.prices ? product.prices[activeCurrency] : null;
+    }
+    function formatPrice(product) {
+      const value = getProductPrice(product);
+      if (value === null || value === undefined) return "Пока недоступно";
+      const info = CURRENCY_INFO[activeCurrency];
+      return value.toLocaleString(info.locale, {
+        minimumFractionDigits: info.digits,
+        maximumFractionDigits: info.digits
+      }) + " " + info.symbol;
+    }
+    const grid = document.getElementById("productGrid");
+    const modal = document.getElementById("modalBackdrop");
+    const cartModal = document.getElementById("cartBackdrop");
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("search").value.trim().toLowerCase();
+      const visible = PRODUCTS.filter(p =>
+        (activeFilter === "all" || p.category === activeFilter) &&
+        p.name.toLowerCase().includes(query)
+      );
+      grid.innerHTML = "";
+      if (!visible.length) {
+        grid.innerHTML = '<div class="empty">Ничего не найдено. Попробуй изменить запрос.</div>';
+        return;
+      }
+      visible.forEach(p => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "product";
+        card.setAttribute("aria-label", "Подробнее: " + p.name);
+        card.innerHTML = `
+          <img src="${IMAGES[p.image]}" alt="${p.name}" loading="lazy">
+          <span class="hover"><strong>${p.name}</strong><span>${formatPrice(p)}</span></span>
+        `;
+        card.addEventListener("click", () => openProduct(p.id));
+        grid.appendChild(card);
+      });
+    }
+
+    function openProduct(id) {
+      selectedProduct = PRODUCTS.find(p => p.id === id);
+      if (!selectedProduct) return;
+      document.getElementById("modalImage").src = IMAGES[selectedProduct.image];
+      document.getElementById("modalImage").alt = selectedProduct.name;
+      document.getElementById("modalTitle").textContent = selectedProduct.name;
+      document.getElementById("modalPrice").textContent = formatPrice(selectedProduct);
+      document.getElementById("modalDescription").textContent = selectedProduct.description;
+      const addButton = document.getElementById("modalAdd");
+      if (selectedProduct.category === "case" || getProductPrice(selectedProduct) === null) {
+        addButton.disabled = true;
+        addButton.textContent = "Пока недоступно";
+      } else {
+        addButton.disabled = false;
+        addButton.textContent = cart.has(selectedProduct.id) ? "Уже в корзине" : "Добавить в корзину";
+      }
+      modal.classList.add("show");
+    }
+
+    function closeProduct() { modal.classList.remove("show"); }
+    function renderCart() {
+      const list = document.getElementById("cartList");
+      list.innerHTML = "";
+      let total = 0;
+      if (!cart.size) {
+        list.innerHTML = '<div class="empty" style="padding:22px 5px">Корзина пока пустая.</div>';
+      }
+      cart.forEach((item, id) => {
+        const itemPrice = getProductPrice(item);
+        total += itemPrice || 0;
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        const title = document.createElement("span");
+        title.textContent = item.name;
+        const right = document.createElement("span");
+        right.textContent = formatPrice(item) + " ";
+        const remove = document.createElement("button");
+        remove.className = "remove";
+        remove.textContent = "Убрать";
+        remove.addEventListener("click", () => { cart.delete(id); updateCart(); renderCart(); });
+        right.appendChild(remove);
+        row.append(title, right);
+        list.appendChild(row);
+      });
+      const info = CURRENCY_INFO[activeCurrency];
+      document.getElementById("cartTotal").textContent = total.toLocaleString(info.locale, {
+        minimumFractionDigits: info.digits,
+        maximumFractionDigits: info.digits
+      }) + " " + info.symbol;
+      document.getElementById("cartCount").textContent = cart.size;
+    }
+    function updateCart() { renderCart(); }
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        renderProducts();
+      });
+    });
+    document.getElementById("search").addEventListener("input", renderProducts);
+    document.getElementById("currencySelect").addEventListener("change", event => {
+      activeCurrency = event.target.value;
+      renderProducts();
+      if (selectedProduct && modal.classList.contains("show")) {
+        document.getElementById("modalPrice").textContent = formatPrice(selectedProduct);
+      }
+      if (cartModal.classList.contains("show")) renderCart();
+    });
+    document.getElementById("modalAdd").addEventListener("click", () => {
+      if (!selectedProduct || selectedProduct.category === "case") return;
+      cart.set(selectedProduct.id, selectedProduct);
+      updateCart();
+      document.getElementById("modalAdd").textContent = "Уже в корзине";
+      showToast(selectedProduct.name + " добавлен в список выбора VORTEX.");
+    });
+    document.getElementById("openCart").addEventListener("click", () => { renderCart(); cartModal.classList.add("show"); });
+    document.getElementById("closeCart").addEventListener("click", () => cartModal.classList.remove("show"));
+    document.getElementById("cartBack").addEventListener("click", () => cartModal.classList.remove("show"));
+    document.getElementById("checkout").addEventListener("click", () => {
+      cartModal.classList.remove("show");
+      document.getElementById("paymentSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast("В форме TradeMC выбери товар и введи Minecraft-ник.");
+    });
+    document.getElementById("closeModal").addEventListener("click", closeProduct);
+    document.getElementById("modalCloseSecondary").addEventListener("click", closeProduct);
+    modal.addEventListener("click", e => { if (e.target === modal) closeProduct(); });
+    cartModal.addEventListener("click", e => { if (e.target === cartModal) cartModal.classList.remove("show"); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeProduct(); cartModal.classList.remove("show"); }
+    });
+    renderProducts();
+  </script>
+
+</body>
+</html>
